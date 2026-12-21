@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://b3ihlcs507bef"]
 
+[ext_resource type="Texture2D" uid="uid://b6yn73my215ms" path="res://parallax-demon-woods-mid-trees.png" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://ctipdselokb00" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cyhj3cuw0v02g" path="res://camera_2d_2.gd" id="3_h2yge"]
 
 [node name="Node2D" type="Node2D" unique_id=624304323]
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=21933197]
+offset_right = 1220.0
+offset_bottom = 708.0
+texture = ExtResource("1_0xm2m")
+
 [node name="CharacterBody2D" parent="." unique_id=934175869 instance=ExtResource("1_ig7tw")]
 position = Vector2(356, 219)
+
+[node name="Camera2D2" type="Camera2D" parent="CharacterBody2D" unique_id=1601104317]
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+script = ExtResource("3_h2yge")

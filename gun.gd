@@ -9,8 +9,12 @@ extends Node2D
 @export var recoil_upward: float = 3.0
 @export var recoil_recovery: float = 35.0
 
-# MUZZLE FLASH SETTINGS
+# MUZZLE FLASH
 @export var flash_duration: float = 0.03
+
+# CAMERA SHAKE
+@export var shake_strength: float = 5
+@export var shake_duration: float = 0.5
 
 var can_shoot: bool = true
 var recoil: float = 0.0
@@ -62,6 +66,12 @@ func shoot() -> void:
 
 	# APPLY RECOIL
 	recoil = recoil_distance
+
+	# CAMERA SHAKE
+	var camera = get_viewport().get_camera_2d()
+
+	if camera:
+		camera.shake(shake_strength, shake_duration)
 
 	# SHOW MUZZLE FLASH
 	$MuzzleFlash.visible = true
