@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ctipdselokb00"]
+
+[ext_resource type="Script" uid="uid://bxawe4qco86iu" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://dtrh1ic3vyflt" path="res://pixilart-sprite-56.png" id="2_hqtel"]
+[ext_resource type="PackedScene" uid="uid://do7l1tcktnjj6" path="res://bullet.tscn" id="4_2hs0m"]
+[ext_resource type="Script" uid="uid://boqyn6tgid25w" path="res://gun.gd" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://6q7n68xxwnll" path="res://pixil-frame-0-28.png" id="4_sweqy"]
+[ext_resource type="Texture2D" uid="uid://c5inqtf2h6coj" path="res://pixil-frame-0-30.png" id="6_2hs0m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1jxqw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7ghd"]
+radius = 17.0
+height = 66.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=934175869]
+script = ExtResource("1_4flbx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1074574966]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_1jxqw")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.59328413
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887591462]
+position = Vector2(-2, 7)
+shape = SubResource("CapsuleShape2D_n7ghd")
+
+[node name="Gun" type="Node2D" parent="." unique_id=1243792792]
+position = Vector2(0, 19)
+script = ExtResource("4_hqtel")
+bullet_scene = ExtResource("4_2hs0m")
+
+[node name="GunSprite" type="Sprite2D" parent="Gun" unique_id=558160806]
+position = Vector2(15, -13.000001)
+scale = Vector2(5, 5)
+texture = ExtResource("4_sweqy")
+
+[node name="Muzzle" type="Marker2D" parent="Gun" unique_id=2090963525]
+position = Vector2(51, 0)
+
+[node name="MuzzleFlash" type="Sprite2D" parent="Gun" unique_id=1338479569]
+position = Vector2(60.999996, -2.9999998)
+scale = Vector2(5, 5)
+texture = ExtResource("6_2hs0m")
