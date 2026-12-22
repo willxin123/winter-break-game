@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://b6yn73my215ms" path="res://parallax-demon-woods-mid-trees.png" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://ctipdselokb00" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cyhj3cuw0v02g" path="res://camera_2d_2.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b16d3ndp4c2pd" path="res://rushene.tscn" id="4_1bvp3"]
+
+[sub_resource type="TileSet" id="TileSet_1bvp3"]
 
 [node name="Node2D" type="Node2D" unique_id=624304323]
 
@@ -18,3 +21,19 @@ position = Vector2(356, 219)
 position_smoothing_enabled = true
 position_smoothing_speed = 20.0
 script = ExtResource("3_h2yge")
+
+[node name="CharacterBody2D2" parent="." unique_id=947221833 instance=ExtResource("4_1bvp3")]
+position = Vector2(1174, 321)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1610511746]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=318755424]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1981127370]
+tile_set = SubResource("TileSet_1bvp3")
+
+[node name="CharacterBody2D3" parent="." unique_id=1449585489 instance=ExtResource("4_1bvp3")]
+position = Vector2(883, 165)
+
+[node name="CharacterBody2D4" parent="." unique_id=55725410 instance=ExtResource("4_1bvp3")]
+position = Vector2(961, 546)

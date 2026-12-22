@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bxawe4qco86iu" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://dtrh1ic3vyflt" path="res://pixilart-sprite-56.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://demj51tpgwb88" path="res://pixilart-sprite-57.png" id="3_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://egii1pbpiqkw" path="res://pixil-frame-0-33.png" id="3_b26j0"]
 [ext_resource type="PackedScene" uid="uid://do7l1tcktnjj6" path="res://bullet.tscn" id="4_2hs0m"]
 [ext_resource type="Script" uid="uid://boqyn6tgid25w" path="res://gun.gd" id="4_hqtel"]
 [ext_resource type="Texture2D" uid="uid://6q7n68xxwnll" path="res://pixil-frame-0-28.png" id="4_sweqy"]
 [ext_resource type="Texture2D" uid="uid://c5inqtf2h6coj" path="res://pixil-frame-0-30.png" id="6_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://c18yo3ngkrw2t" path="res://pixil-frame-0-29.png" id="8_dw050"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
 atlas = ExtResource("2_hqtel")
@@ -21,6 +24,26 @@ region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
 atlas = ExtResource("2_hqtel")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
+atlas = ExtResource("3_b26j0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("3_1jxqw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("3_1jxqw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("3_1jxqw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("3_1jxqw")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1jxqw"]
@@ -40,9 +63,29 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
-"speed": 10.0
+"speed": 7.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
+}],
+"loop": true,
+"name": &"roll",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}],
 "loop": true,
 "name": &"run",
 "speed": 12.0
@@ -60,16 +103,17 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_1jxqw")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.28853226
+frame_progress = 0.24069846
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887591462]
 position = Vector2(-2, 7)
 shape = SubResource("CapsuleShape2D_n7ghd")
 
-[node name="Gun" type="Node2D" parent="." unique_id=1243792792]
+[node name="Gun" type="Node2D" parent="." unique_id=1243792792 node_paths=PackedStringArray("ammo_label")]
 position = Vector2(0, 19)
 script = ExtResource("4_hqtel")
 bullet_scene = ExtResource("4_2hs0m")
+ammo_label = NodePath("../CanvasLayer/AmmoLabel")
 
 [node name="GunSprite" type="Sprite2D" parent="Gun" unique_id=558160806]
 position = Vector2(15, -13.000001)
@@ -80,6 +124,42 @@ texture = ExtResource("4_sweqy")
 position = Vector2(51, 0)
 
 [node name="MuzzleFlash" type="Sprite2D" parent="Gun" unique_id=1338479569]
-position = Vector2(60.999996, -2.9999998)
+visible = false
+position = Vector2(55, -2.9999998)
 scale = Vector2(5, 5)
 texture = ExtResource("6_2hs0m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=747698217]
+
+[node name="AmmoLabel" type="Label" parent="CanvasLayer" unique_id=1495312757]
+offset_left = 60.0
+offset_top = 63.0
+offset_right = 124.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 24
+text = "24/24"
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1072341652]
+modulate = Color(1, 0, 0.078431375, 1)
+offset_left = 26.0
+offset_top = 19.0
+offset_right = 276.0
+offset_bottom = 58.0
+value = 100.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=577760414]
+position = Vector2(43, 80)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("8_dw050")
+
+[node name="StaminaBar" type="ProgressBar" parent="CanvasLayer" unique_id=73858449]
+modulate = Color(1, 0.8509804, 0, 1)
+offset_left = 148.0
+offset_top = 65.0
+offset_right = 275.0
+offset_bottom = 93.0
+max_value = 3.0
+value = 3.0
+show_percentage = false
